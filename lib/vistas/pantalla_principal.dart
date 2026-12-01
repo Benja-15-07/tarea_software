@@ -17,6 +17,7 @@ import 'package:proyecto_banco_sangre/vistas/pantalla_inventario_donaciones.dart
 import 'package:proyecto_banco_sangre/vistas/pantalla_registro_donaciones.dart';
 import 'package:proyecto_banco_sangre/vistas/pantalla_registro_donantes.dart';
 import 'package:proyecto_banco_sangre/vistas/pantalla_solicitud_despacho.dart';
+import 'package:proyecto_banco_sangre/vistas/pantalla_solicitudes_despacho.dart';
 
 class PantallaPrincipal extends StatefulWidget {
   final RegistroDonantes? registroDonantes;
@@ -48,15 +49,18 @@ class _PantallaPrincipalState extends State<PantallaPrincipal> {
   @override
   void initState() {
     super.initState();
+
     _registroDonantes = widget.registroDonantes ?? RegistroDonantes();
     _registroDonacion = widget.registroDonacion ?? RegistroDonacion();
     _registroUsuarios = widget.registroUsuarios ?? RegistroUsuarios();
+
     _registroSolicitudDespacho = RegistroSolicitudDespacho(
       registroDonacion: _registroDonacion,
     );
+
     _registroDespacho = RegistroDespacho(registroDonacion: _registroDonacion);
 
-    // Usuario de prueba para poder iniciar sesión desde la app
+    // Usuarios de prueba para iniciar sesión.
     _registroUsuarios.ingresarUsuario(
       Usuario(
         usuario: "juan",
@@ -64,6 +68,7 @@ class _PantallaPrincipalState extends State<PantallaPrincipal> {
         rol: Rol.gestorInventario,
       ),
     );
+
     _registroUsuarios.ingresarUsuario(
       Usuario(
         usuario: "receptor",
@@ -71,6 +76,7 @@ class _PantallaPrincipalState extends State<PantallaPrincipal> {
         rol: Rol.receptorDonaciones,
       ),
     );
+
     _registroUsuarios.ingresarUsuario(
       Usuario(
         usuario: "hospital",
@@ -79,13 +85,14 @@ class _PantallaPrincipalState extends State<PantallaPrincipal> {
       ),
     );
 
-    // Donaciones de prueba para que el stock no esté vacío
+    // Donaciones de prueba para que el stock no esté vacío.
     _registroDonacion.ingresarDonacion(
       tipoSangre: TipoSangre.oPositivo,
       volumenDonado: 450,
       fechaDeToma: DateTime.now().subtract(const Duration(days: 5)),
       rutDonante: "12345678-5",
     );
+
     _registroDonacion.ingresarDonacion(
       tipoSangre: TipoSangre.oPositivo,
       volumenDonado: 450,
@@ -93,13 +100,11 @@ class _PantallaPrincipalState extends State<PantallaPrincipal> {
       rutDonante: "12345678-5",
     );
 
-    // Solicitud de prueba para poder entrar a PantallaGenerarDespacho
-    _solicitudDePrueba = SolicitudDespacho(
-      id: "9000001",
+    _registroSolicitudDespacho.ingresarSolicitud(
       unidadesSolicitadas: {TipoSangre.oPositivo: 2},
       tipoDespacho: TipoDespacho.normal,
-      stockDisponible: {TipoSangre.oPositivo: 2},
     );
+
   }
 
   void _onLoginExitoso(Rol rol) {
@@ -126,15 +131,17 @@ class _PantallaPrincipalState extends State<PantallaPrincipal> {
             registroDonantes: _registroDonantes,
           ),
         ];
+
       case Rol.gestorInventario:
         return [
           PantallaInventarioDonaciones(registroDonacion: _registroDonacion),
           PantallaHistorialDonaciones(registroDonacion: _registroDonacion),
-          PantallaGenerarDespacho(
-            solicitud: _solicitudDePrueba,
+          PantallaSolicitudesDespacho(
+            registroSolicitudDespacho: _registroSolicitudDespacho,
             registroDespacho: _registroDespacho,
           ),
         ];
+
       case Rol.funcionarioHospital:
         return [
           PantallaSolicitudDespacho(
@@ -157,6 +164,7 @@ class _PantallaPrincipalState extends State<PantallaPrincipal> {
             label: 'Donaciones',
           ),
         ];
+
       case Rol.gestorInventario:
         return const [
           BottomNavigationBarItem(
@@ -168,10 +176,11 @@ class _PantallaPrincipalState extends State<PantallaPrincipal> {
             label: 'Historial',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.delivery_dining),
-            label: 'Despachar',
+            icon: Icon(Icons.description),
+            label: 'Solicitudes despacho',
           ),
         ];
+
       case Rol.funcionarioHospital:
         return const [
           BottomNavigationBarItem(

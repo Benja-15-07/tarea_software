@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:proyecto_banco_sangre/vistas/pantalla_solicitudes_despacho.dart';
-import 'package:proyecto_banco_sangre/logica/solicitud_despacho.dart';
 import 'package:proyecto_banco_sangre/logica/enums/estado_solicitud.dart';
 import 'package:proyecto_banco_sangre/logica/enums/tipo_despacho.dart';
 import 'package:proyecto_banco_sangre/logica/enums/tipo_sangre.dart';
@@ -13,30 +12,6 @@ import 'package:proyecto_banco_sangre/logica/registro_despacho.dart';
 void main() {
   //tipo de sangre utilizado para construir las solicitudes de prueba
   final tipoSangre = TipoSangre.values.first;
-
-  //crea una solicitud de despacho con los datos indicados
-  SolicitudDespacho crearSolicitud({
-    required String id,
-    required DateTime fecha,
-    required TipoDespacho tipo,
-    bool aceptada = false,
-  }) {
-    final solicitud = SolicitudDespacho(
-      id: id,
-      unidadesSolicitadas: {tipoSangre: 1},
-      tipoDespacho: tipo,
-      stockDisponible: {tipoSangre: 10},
-      fechaSolicitud: fecha,
-    );
-
-    // Por defecto todas las solicitudes son pendientes.
-    // Si se solicita una aprobada, se actualiza su estado.
-    if (aceptada) {
-      solicitud.actualizarEstado(EstadoSolicitud.aceptada);
-    }
-
-    return solicitud;
-  }
 
   RegistroSolicitudDespacho crearRegistroSolicitudes() {
     final registroDonacion = RegistroDonacion();

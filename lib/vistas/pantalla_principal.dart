@@ -7,10 +7,8 @@ import 'package:proyecto_banco_sangre/logica/registro_donacion.dart';
 import 'package:proyecto_banco_sangre/logica/registro_donantes.dart';
 import 'package:proyecto_banco_sangre/logica/registro_solicitud_despacho.dart';
 import 'package:proyecto_banco_sangre/logica/registro_usuarios.dart';
-import 'package:proyecto_banco_sangre/logica/solicitud_despacho.dart';
 import 'package:proyecto_banco_sangre/logica/usuario.dart';
 import 'package:proyecto_banco_sangre/vistas/estilo/colores_app.dart';
-import 'package:proyecto_banco_sangre/vistas/pantalla_generar_despacho.dart';
 import 'package:proyecto_banco_sangre/vistas/pantalla_historial_donaciones.dart';
 import 'package:proyecto_banco_sangre/vistas/pantalla_inicio_sesion.dart';
 import 'package:proyecto_banco_sangre/vistas/pantalla_inventario_donaciones.dart';
@@ -44,7 +42,6 @@ class _PantallaPrincipalState extends State<PantallaPrincipal> {
   late final RegistroUsuarios _registroUsuarios;
   late final RegistroSolicitudDespacho _registroSolicitudDespacho;
   late final RegistroDespacho _registroDespacho;
-  late final SolicitudDespacho _solicitudDePrueba;
 
   @override
   void initState() {

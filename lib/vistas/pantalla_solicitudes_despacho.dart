@@ -157,7 +157,7 @@ class _PantallaSolicitudesDespachoState
 
         trailing: Chip(
           label: Text(
-            solicitud.estadoSolicitud.etiqueta!,
+            solicitud.estadoSolicitud.etiqueta,
             style: const TextStyle(
               fontSize: 10,
               color: ColoresApp.textoSobrePrimario,
